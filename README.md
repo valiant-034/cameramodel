@@ -77,6 +77,36 @@ This will:
 - Generate metrics and visualizations
 - Print summary to console
 
+### Command Line Options
+
+```bash
+# Show help
+python main.py --help
+
+# Run specific task(s)
+python main.py --task 1           # Only Task 1 (Projection)
+python main.py --task 2 3         # Only Tasks 2 & 3
+python main.py -t 1 2 3           # All tasks (default)
+
+# Run on specific dataset(s)
+python main.py --dataset temple   # Only temple dataset
+python main.py -d temple inwards  # Multiple datasets
+
+# Other options
+python main.py --no-log           # Don't save log to summary.txt
+python main.py --verbose          # Verbose output
+python main.py -o output_dir      # Custom output directory
+```
+
+| Option | Short | Description |
+|--------|-------|-------------|
+| `--task` | `-t` | Task(s) to run: 1, 2, 3 (default: all) |
+| `--dataset` | `-d` | Specific dataset(s) to process |
+| `--output` | `-o` | Output directory (default: results) |
+| `--no-log` | | Disable logging to summary.txt |
+| `--verbose` | `-v` | Enable verbose output |
+
+---
 
 ## 📊 Tasks Description
 
