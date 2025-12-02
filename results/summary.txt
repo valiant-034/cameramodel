@@ -1,0 +1,152 @@
+=== Task 1 ===
+Projection matrix M:
+ [[ 0.7678616  -0.4938543  -0.02338635  0.00674541]
+ [-0.08521137 -0.09145916 -0.90657063 -0.08775825]
+ [ 0.18265054  0.298826   -0.07417276  1.        ]]
+Reprojection RMSE: 0.002905 pixels
+
+=== Dataset: inwards ===
+Fundamental Matrix F:
+ [[ 1.92547301e-10  1.63241271e-06 -7.83193368e-04]
+ [ 1.63140089e-06 -2.65051052e-09 -5.52727704e-03]
+ [-7.82169604e-04  3.44331053e-03  1.00000000e+00]]
+rank(F) = 2
+e1 (homog): [3.38883451e+03 4.79376847e+02 1.00000000e+00]
+e2 (homog): [-2.10855936e+03  4.79695460e+02  1.00000000e+00]
+Sampson error: mean=7.959741e-02, median=4.367106e-02
+Sampson stats: std=9.293242e-02, p90=2.180097e-01, prop(>1px)=0.000
+OpenCV 8-point comparison: ||F - s*Fcv||_F = 4.531875e-17
+Triangulated points: 880
+Positive depth (cam1 & cam2 best pose): ~880 (cam1 pos 880, frac 100.00%)
+Reprojection RMSE img1: 0.243902 px, img2: 0.237998 px
+Depth stats Z: mean=0.983105, median=0.990409, min=0.682527, max=1.319182
+
+=== Dataset: reallyInwards ===
+Fundamental Matrix F:
+ [[ 1.65953428e-10  1.63099879e-06 -7.81929531e-04]
+ [ 1.63107496e-06 -8.61409553e-10 -1.80346920e-03]
+ [-7.81989837e-04 -2.81993399e-04  1.00000000e+00]]
+rank(F) = 2
+e1 (homog): [1.10594677e+03 4.79305073e+02 1.00000000e+00]
+e2 (homog): [173.14934439 479.41457107   1.        ]
+Sampson error: mean=9.187759e-02, median=5.304411e-02
+Sampson stats: std=1.109104e-01, p90=2.438646e-01, prop(>1px)=0.000
+OpenCV 8-point comparison: ||F - s*Fcv||_F = 1.375112e-17
+Triangulated points: 880
+Positive depth (cam1 & cam2 best pose): ~880 (cam1 pos 880, frac 100.00%)
+Reprojection RMSE img1: 0.258212 px, img2: 0.248790 px
+Depth stats Z: mean=0.647732, median=0.635155, min=0.373057, max=1.012243
+
+=== Dataset: temple ===
+Fundamental Matrix F:
+ [[-4.56467394e-07  2.43227032e-05  1.66715104e-04]
+ [ 1.54501891e-05  5.64438707e-07 -2.35086559e-01]
+ [-4.19950968e-03  2.25685941e-01  1.00000000e+00]]
+rank(F) = 2
+e1 (homog): [1.52055976e+04 2.78511164e+02 1.00000000e+00]
+e2 (homog): [-9.27876419e+03 -2.32642026e+00  1.00000000e+00]
+Sampson error: mean=1.027840e-01, median=5.310806e-02
+Sampson stats: std=1.641419e-01, p90=2.365814e-01, prop(>1px)=0.009
+OpenCV 8-point comparison: ||F - s*Fcv||_F = 3.187427e-14
+Triangulated points: 110
+Positive depth (cam1 & cam2 best pose): ~110 (cam1 pos 110, frac 100.00%)
+Reprojection RMSE img1: 1.333139 px, img2: 1.308256 px
+Depth stats Z: mean=3.755211, median=3.756793, min=3.549473, max=4.063194
+
+=== Dataset: xtrans ===
+Fundamental Matrix F:
+ [[-2.79076812e-35 -4.84216302e-20  2.33250112e-17]
+ [ 4.71292495e-20  2.35086334e-21  2.90593654e-03]
+ [-2.43772921e-17 -2.90593654e-03  1.55431223e-15]]
+rank(F) = 2
+e1 (homog): [ 1.00000000e+00 -8.38879024e-15 -1.62182652e-17]
+e2 (homog): [-1.00000000e+00  8.02678236e-15  1.11022302e-16]
+Sampson error: mean=5.958475e-26, median=4.670874e-26
+Sampson stats: std=6.357840e-26, p90=1.868350e-25, prop(>1px)=0.000
+OpenCV 8-point comparison: ||F - s*Fcv||_F = 3.302203e-13
+Triangulated points: 880
+Positive depth (cam1 & cam2 best pose): ~880 (cam1 pos 880, frac 100.00%)
+Reprojection RMSE img1: 0.000000 px, img2: 0.000000 px
+Depth stats Z: mean=14.478579, median=13.992172, min=10.204082, max=20.000000
+
+=== Dataset: xyztrans ===
+Fundamental Matrix F:
+ [[ 9.85096539e-07 -3.41280416e-03 -1.77607798e+00]
+ [ 3.41590748e-03 -1.84403676e-06 -4.74567873e-01]
+ [ 1.77386658e+00  4.74546887e-01  1.00000000e+00]]
+rank(F) = 2
+e1 (homog): [ 138.64786548 -520.37600745    1.        ]
+e2 (homog): [ 139.32957747 -519.33602979    1.        ]
+Sampson error: mean=9.574613e-02, median=4.396329e-02
+Sampson stats: std=1.221599e-01, p90=2.763222e-01, prop(>1px)=0.000
+OpenCV 8-point comparison: ||F - s*Fcv||_F = 4.844832e-11
+Triangulated points: 880
+Positive depth (cam1 & cam2 best pose): ~880 (cam1 pos 880, frac 100.00%)
+Reprojection RMSE img1: 0.247568 px, img2: 0.215885 px
+Depth stats Z: mean=4.801296, median=4.629255, min=3.384316, max=6.597047
+
+=== Dataset: ytrans ===
+Fundamental Matrix F:
+ [[-2.65815233e-21 -2.50305530e-20  2.91022338e-03]
+ [ 1.93478591e-20  1.54436630e-35 -1.36430716e-17]
+ [-2.91022338e-03  1.53272316e-17 -3.77475828e-15]]
+rank(F) = 2
+e1 (homog): [ 5.26668560e-15  1.00000000e+00 -1.11022302e-16]
+e2 (homog): [-4.66958494e-15 -1.00000000e+00 -6.64823849e-18]
+Sampson error: mean=4.322166e-26, median=3.565610e-26
+Sampson stats: std=4.627702e-26, p90=1.047853e-25, prop(>1px)=0.000
+OpenCV 8-point comparison: ||F - s*Fcv||_F = 2.140746e-13
+Triangulated points: 880
+Positive depth (cam1 & cam2 best pose): ~880 (cam1 pos 880, frac 100.00%)
+Reprojection RMSE img1: 0.000000 px, img2: 0.000000 px
+Depth stats Z: mean=14.474282, median=13.992172, min=10.204082, max=20.000000
+
+=== Dataset: zrtrans ===
+Fundamental Matrix F:
+ [[ 1.61819001e-06  2.53772933e-03 -1.21598493e+00]
+ [-2.53722172e-03  1.27895593e-07  1.62173817e+00]
+ [ 1.21322177e+00 -1.62190443e+00  1.00000000e+00]]
+rank(F) = 2
+e1 (homog): [639.20286868 478.75498865   1.        ]
+e2 (homog): [639.09228036 478.57699475   1.        ]
+Sampson error: mean=7.881683e-02, median=3.824375e-02
+Sampson stats: std=1.008122e-01, p90=2.227090e-01, prop(>1px)=0.000
+OpenCV 8-point comparison: ||F - s*Fcv||_F = 3.994585e-11
+Triangulated points: 880
+Positive depth (cam1 & cam2 best pose): ~880 (cam1 pos 880, frac 100.00%)
+Reprojection RMSE img1: 0.180518 px, img2: 0.236079 px
+Depth stats Z: mean=4.368034, median=4.407416, min=3.026688, max=5.949917
+
+=== Dataset: zrtransrot ===
+Fundamental Matrix F:
+ [[ 9.12078895e-09  1.25915617e-05 -6.05069504e-03]
+ [-1.28242893e-05 -6.72581268e-10  8.44739519e-03]
+ [ 6.15222662e-03 -1.05244111e-02  1.00000000e+00]]
+rank(F) = 2
+e1 (homog): [658.67761851 480.05859115   1.        ]
+e2 (homog): [835.85613999 480.32683581   1.        ]
+Sampson error: mean=8.513143e-02, median=4.320362e-02
+Sampson stats: std=1.081368e-01, p90=2.181742e-01, prop(>1px)=0.000
+OpenCV 8-point comparison: ||F - s*Fcv||_F = 2.025500e-15
+Triangulated points: 880
+Positive depth (cam1 & cam2 best pose): ~880 (cam1 pos 880, frac 100.00%)
+Reprojection RMSE img1: 0.193838 px, img2: 0.237964 px
+Depth stats Z: mean=5.281981, median=5.314724, min=3.668863, max=7.126514
+
+=== Dataset: ztrans ===
+Fundamental Matrix F:
+ [[ 2.38970714e-07 -1.95282367e-03  9.36741319e-01]
+ [ 1.95368470e-03  1.59021384e-07 -1.24871615e+00]
+ [-9.38078718e-01  1.24758337e+00  1.00000000e+00]]
+rank(F) = 2
+e1 (homog): [639.12045862 479.76377148   1.        ]
+e2 (homog): [638.90034001 480.08055698   1.        ]
+Sampson error: mean=9.041592e-02, median=4.303610e-02
+Sampson stats: std=1.289679e-01, p90=2.523641e-01, prop(>1px)=0.001
+OpenCV 8-point comparison: ||F - s*Fcv||_F = 3.731429e-11
+Triangulated points: 880
+Positive depth (cam1 & cam2 best pose): ~880 (cam1 pos 880, frac 100.00%)
+Reprojection RMSE img1: 0.194100 px, img2: 0.250002 px
+Depth stats Z: mean=4.824804, median=4.613246, min=3.386345, max=6.651202
+
+Saved full run log to: results\summary.txt
