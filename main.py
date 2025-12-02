@@ -1,6 +1,7 @@
-# Hafiz Abdullah Muhammad
 # BSAI23034
-# CV Assignment 5
+# Hafiz Abdullah Muhammad
+# Assignment 05
+
 import os
 os.environ.setdefault("MPLBACKEND", "Agg")
 import matplotlib
@@ -16,18 +17,19 @@ from task1 import find_projection
 from task23 import find_fundamental_matrix, compute_epipoles
 
 
-def ensure_dirs():
-    out_root = "results"
+def ensure_dirs(output_folder="results"):
+    """Create output directory structure."""
+    out_root = output_folder
     subdirs = [
         os.path.join(out_root, "task1"),
         os.path.join(out_root, "task2"),
         os.path.join(out_root, "task3"),
     ]
     if not os.path.exists(out_root):
-        os.mkdir(out_root)
+        os.makedirs(out_root)
     for d in subdirs:
         if not os.path.exists(d):
-            os.mkdir(d)
+            os.makedirs(d)
     return out_root, subdirs
 
 
@@ -107,9 +109,12 @@ def reprojection_rmse(P, Xh, pts):
     return float(np.sqrt(np.mean(err ** 2))), pred
 
 
-def run_task1(out_task1):
+def run_task1(out_task1, input_folder="data"):
+    """Run Task 1: Camera Projection Matrix (DLT)."""
     # Data path handling
-    root = "task1" if os.path.exists("task1") else os.path.join("data", "task1")
+    root = os.path.join(input_folder, "task1")
+    if not os.path.exists(root):
+        root = "task1" if os.path.exists("task1") else os.path.join("data", "task1")
     pts2d = np.loadtxt(os.path.join(root, "pts2d.txt"))
     pts3d = np.loadtxt(os.path.join(root, "pts3d.txt"))
 
@@ -131,12 +136,23 @@ def run_task1(out_task1):
     print(f"Reprojection RMSE: {rmse:.6f} pixels")
 
 
-def run_task23(out_task2, out_task3):
-    data_root = "task23" if os.path.exists("task23") else os.path.join("data", "task23")
+def run_task23(out_task2, out_task3, input_folder="data", datasets=None, save_extras=False):
+    """Run Task 2 & 3: Fundamental Matrix, Epipolar Geometry, and Triangulation.
+    
+    Args:
+        save_extras: If True, save additional txt summaries and CSV files.
+    """
+    data_root = os.path.join(input_folder, "task23")
+    if not os.path.exists(data_root):
+        data_root = "task23" if os.path.exists("task23") else os.path.join("data", "task23")
     names = [n for n in os.listdir(data_root) if os.path.isdir(os.path.join(data_root, n))]
     names.sort()
+    
+    # Filter datasets if specified
+    if datasets:
+        names = [n for n in names if n in datasets]
 
-    summary_rows = []  # for CSV at the end
+    summary_rows = []  # for CSV at the end (only if save_extras)
     for name in names:
         print(f"\n=== Dataset: {name} ===")
         img1 = cv2.imread(os.path.join(data_root, name, "im1.png"))
@@ -209,59 +225,61 @@ def run_task23(out_task2, out_task3):
         print(f"Reprojection RMSE img1: {rmse1:.6f} px, img2: {rmse2:.6f} px")
         print(f"Depth stats Z: mean={depth_mean:.6f}, median={depth_median:.6f}, min={depth_min:.6f}, max={depth_max:.6f}")
 
-        # Save numeric matrices and summaries
-        E = K2.T @ F @ K1
-        np.savetxt(os.path.join(out_task2, f"{name}_F.txt"), F)
-        if F_cv is not None:
-            np.savetxt(os.path.join(out_task2, f"{name}_opencv_F.txt"), F_cv)
-        np.savetxt(os.path.join(out_task3, f"{name}_E.txt"), E)
-        R = best["R"]
-        t = best["t"].reshape(3,)
-        P2 = best["P2"]
-        np.savetxt(os.path.join(out_task3, f"{name}_R.txt"), R)
-        np.savetxt(os.path.join(out_task3, f"{name}_t.txt"), t)
-        np.savetxt(os.path.join(out_task3, f"{name}_P1.txt"), P1)
-        np.savetxt(os.path.join(out_task3, f"{name}_P2.txt"), P2)
-
-        # Per-dataset text summary
-        summary_path = os.path.join(out_task2, f"{name}_summary.txt")
-        with open(summary_path, 'w', encoding='utf-8') as sf:
-            sf.write(f"Dataset: {name}\n")
-            sf.write("F:\n" + np.array2string(F, formatter={'float_kind':lambda x: f"{x: .6e}"}) + "\n")
+        # Save numeric matrices and summaries (only if save_extras is True)
+        if save_extras:
+            E = K2.T @ F @ K1
+            np.savetxt(os.path.join(out_task2, f"{name}_F.txt"), F)
             if F_cv is not None:
-                sf.write("OpenCV F:\n" + np.array2string(F_cv, formatter={'float_kind':lambda x: f"{x: .6e}"}) + "\n")
-                if F_cv_diff is not None:
-                    sf.write(f"||F - s*Fcv||_F: {F_cv_diff:.6e}\n")
-            sf.write(f"rank(F)={rankF}\n")
-            sf.write(f"Sampson mean={errs_mean:.6e}, median={errs_median:.6e}, std={errs_std:.6e}, p90={errs_p90:.6e}, prop>1px={prop_gt1px:.3f}\n")
-            sf.write(f"RMSE img1={rmse1:.6f}, img2={rmse2:.6f}\n")
-            sf.write(f"Depth mean={depth_mean:.6f}, median={depth_median:.6f}, min={depth_min:.6f}, max={depth_max:.6f}\n")
-            sf.write(f"Triangulated N={X.shape[0]}, positiveDepthBest={best['count']}, cam1Pos={posZ}, frac={fracPosZ:.4f}\n")
+                np.savetxt(os.path.join(out_task2, f"{name}_opencv_F.txt"), F_cv)
+            np.savetxt(os.path.join(out_task3, f"{name}_E.txt"), E)
+            R = best["R"]
+            t = best["t"].reshape(3,)
+            P2 = best["P2"]
+            np.savetxt(os.path.join(out_task3, f"{name}_R.txt"), R)
+            np.savetxt(os.path.join(out_task3, f"{name}_t.txt"), t)
+            np.savetxt(os.path.join(out_task3, f"{name}_P1.txt"), P1)
+            np.savetxt(os.path.join(out_task3, f"{name}_P2.txt"), P2)
 
-        # Accumulate summary row
-        summary_rows.append([
-            name, errs_mean, errs_median, errs_std, errs_p90, prop_gt1px,
-            rmse1, rmse2, int(X.shape[0]), int(best['count']), float(fracPosZ),
-        ])
+            # Per-dataset text summary
+            summary_file_path = os.path.join(out_task2, f"{name}_summary.txt")
+            with open(summary_file_path, 'w', encoding='utf-8') as sf:
+                sf.write(f"Dataset: {name}\n")
+                sf.write("F:\n" + np.array2string(F, formatter={'float_kind':lambda x: f"{x: .6e}"}) + "\n")
+                if F_cv is not None:
+                    sf.write("OpenCV F:\n" + np.array2string(F_cv, formatter={'float_kind':lambda x: f"{x: .6e}"}) + "\n")
+                    if F_cv_diff is not None:
+                        sf.write(f"||F - s*Fcv||_F: {F_cv_diff:.6e}\n")
+                sf.write(f"rank(F)={rankF}\n")
+                sf.write(f"Sampson mean={errs_mean:.6e}, median={errs_median:.6e}, std={errs_std:.6e}, p90={errs_p90:.6e}, prop>1px={prop_gt1px:.3f}\n")
+                sf.write(f"RMSE img1={rmse1:.6f}, img2={rmse2:.6f}\n")
+                sf.write(f"Depth mean={depth_mean:.6f}, median={depth_median:.6f}, min={depth_min:.6f}, max={depth_max:.6f}\n")
+                sf.write(f"Triangulated N={X.shape[0]}, positiveDepthBest={best['count']}, cam1Pos={posZ}, frac={fracPosZ:.4f}\n")
 
-        # Save point cloud visualization
+            # Accumulate summary row
+            summary_rows.append([
+                name, errs_mean, errs_median, errs_std, errs_p90, prop_gt1px,
+                rmse1, rmse2, int(X.shape[0]), int(best['count']), float(fracPosZ),
+            ])
+
+            # Save numeric results
+            np.savetxt(os.path.join(out_task3, f"{name}_points_xyz.txt"), X)
+
+        # Save point cloud visualization (always saved)
         pcd_path = os.path.join(out_task3, f"{name}_pcd.png")
         visualize_pcd(X.T, filename=pcd_path)
 
-        # Save numeric results
-        np.savetxt(os.path.join(out_task3, f"{name}_points_xyz.txt"), X)
-
-    # Write overall CSV summary
-    import csv
-    csv_path = os.path.join("results", "summary_table.csv")
-    with open(csv_path, 'w', newline='', encoding='utf-8') as cf:
-        writer = csv.writer(cf)
-        writer.writerow([
-            "dataset", "sampson_mean", "sampson_median", "sampson_std", "sampson_p90", "sampson_prop_gt1px",
-            "rmse_img1", "rmse_img2", "N_triangulated", "N_posdepth_best", "frac_posdepth_cam1"
-        ])
-        for r in summary_rows:
-            writer.writerow(r)
+    # Write overall CSV summary (only if save_extras is True)
+    if save_extras and summary_rows:
+        import csv
+        csv_path = os.path.join(out_task2, "..", "summary_table.csv")
+        with open(csv_path, 'w', newline='', encoding='utf-8') as cf:
+            writer = csv.writer(cf)
+            writer.writerow([
+                "dataset", "sampson_mean", "sampson_median", "sampson_std", "sampson_p90", "sampson_prop_gt1px",
+                "rmse_img1", "rmse_img2", "N_triangulated", "N_posdepth_best", "frac_posdepth_cam1"
+            ])
+            for r in summary_rows:
+                writer.writerow(r)
 
 
 def parse_args():
@@ -270,12 +288,25 @@ def parse_args():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python main.py                    # Run all tasks
-  python main.py --task 1           # Run only Task 1
-  python main.py --task 2 3         # Run Tasks 2 and 3
-  python main.py --dataset temple   # Run only on temple dataset
-  python main.py --no-log           # Don't save log to file
+  python main.py                                              # Run all tasks with defaults
+  python main.py --input_folder data --output_folder results  # Specify input/output folders
+  python main.py --task 1                                     # Run only Task 1
+  python main.py --task 2 3                                   # Run Tasks 2 and 3
+  python main.py --dataset temple                             # Run only on temple dataset
+  python main.py --no-log                                     # Don't save log to file
 """
+    )
+    parser.add_argument(
+        "--input_folder",
+        type=str,
+        default="data",
+        help="Path to input folder containing task1/ and task23/ data. Default: data"
+    )
+    parser.add_argument(
+        "--output_folder",
+        type=str,
+        default="results",
+        help="Path to output folder for saving results. Default: results"
     )
     parser.add_argument(
         "--task", "-t",
@@ -293,15 +324,14 @@ Examples:
         help="Specific dataset(s) to process (e.g., temple, inwards). Default: all"
     )
     parser.add_argument(
-        "--output", "-o",
-        type=str,
-        default="results",
-        help="Output directory for results. Default: results"
-    )
-    parser.add_argument(
         "--no-log",
         action="store_true",
         help="Disable logging output to summary.txt"
+    )
+    parser.add_argument(
+        "--save-extras",
+        action="store_true",
+        help="Save additional txt summaries, matrices, and CSV files for task 2 & 3"
     )
     parser.add_argument(
         "--verbose", "-v",
@@ -314,16 +344,24 @@ Examples:
 if __name__ == "__main__":
     args = parse_args()
     
-    out_root, (out_t1, out_t2, out_t3) = ensure_dirs()
+    # Setup directories
+    out_root, (out_t1, out_t2, out_t3) = ensure_dirs(args.output_folder)
     summary_path = os.path.join(out_root, "summary.txt")
+    
+    if args.verbose:
+        print(f"Input folder: {args.input_folder}")
+        print(f"Output folder: {args.output_folder}")
+        print(f"Tasks to run: {args.task}")
+        if args.dataset:
+            print(f"Datasets: {args.dataset}")
     
     # Optionally tee stdout to log file
     if args.no_log:
         # Run without logging to file
         if 1 in args.task:
-            run_task1(out_t1)
+            run_task1(out_t1, args.input_folder)
         if 2 in args.task or 3 in args.task:
-            run_task23(out_t2, out_t3)
+            run_task23(out_t2, out_t3, args.input_folder, args.dataset, args.save_extras)
     else:
         # Tee all stdout to both console and summary file
         with open(summary_path, "w", encoding="utf-8") as logf:
@@ -331,9 +369,9 @@ if __name__ == "__main__":
             sys.stdout = Tee(sys.stdout, logf)
             try:
                 if 1 in args.task:
-                    run_task1(out_t1)
+                    run_task1(out_t1, args.input_folder)
                 if 2 in args.task or 3 in args.task:
-                    run_task23(out_t2, out_t3)
+                    run_task23(out_t2, out_t3, args.input_folder, args.dataset, args.save_extras)
                 print(f"\nSaved full run log to: {summary_path}")
             finally:
                 sys.stdout = old_stdout
