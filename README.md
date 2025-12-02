@@ -83,6 +83,9 @@ This will:
 # Show help
 python main.py --help
 
+# Basic usage with input/output folders
+python main.py --input_folder data --output_folder results
+
 # Run specific task(s)
 python main.py --task 1           # Only Task 1 (Projection)
 python main.py --task 2 3         # Only Tasks 2 & 3
@@ -92,17 +95,21 @@ python main.py -t 1 2 3           # All tasks (default)
 python main.py --dataset temple   # Only temple dataset
 python main.py -d temple inwards  # Multiple datasets
 
+# Save extra files (txt summaries, matrices, CSV)
+python main.py --save-extras
+
 # Other options
 python main.py --no-log           # Don't save log to summary.txt
 python main.py --verbose          # Verbose output
-python main.py -o output_dir      # Custom output directory
 ```
 
 | Option | Short | Description |
 |--------|-------|-------------|
+| `--input_folder` | | Path to input data folder (default: data) |
+| `--output_folder` | | Path to output results folder (default: results) |
 | `--task` | `-t` | Task(s) to run: 1, 2, 3 (default: all) |
 | `--dataset` | `-d` | Specific dataset(s) to process |
-| `--output` | `-o` | Output directory (default: results) |
+| `--save-extras` | | Save additional txt/csv files (matrices, summaries) |
 | `--no-log` | | Disable logging to summary.txt |
 | `--verbose` | `-v` | Enable verbose output |
 
