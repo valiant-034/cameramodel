@@ -170,7 +170,6 @@ Dataset: temple
 | numpy | ≥1.20 | Matrix operations, SVD |
 | opencv-python | ≥4.5 | Image I/O, cv2.triangulatePoints |
 | matplotlib | ≥3.5 | Visualization |
-| reportlab | ≥4.0 | PDF report generation |
 
 ---
 
@@ -184,7 +183,6 @@ Dataset: temple
 | | `find_triangulation(K1, K2, F, pts1, pts2)` - 3D reconstruction |
 | `utils.py` | Helper functions (DO NOT MODIFY) |
 | `main.py` | Orchestrator - runs all tasks, saves results |
-| `make_report.py` | Generates PDF report from results |
 
 ---
 
